@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>AZEMA WIKENSON - Market de Mode Dripp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;600;700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== VARIABLES Y RESET ===== */
+        :root {
+            --gold: #ffd700;
+            --gold-light: #ffecb3;
+            --dark: #0a0a0a;
+            --dark-light: #1a1a1a;
+            --text: #ffffff;
+            --text-secondary: #cccccc;
+            --accent: #ff3366;
+            --accent-secondary: #3366ff;
+            --transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Fondo con imagen y efecto blur */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://res.cloudinary.com/dcclzhsim/image/upload/v1756866176/lh4t9d3pmxdvpcezqnly.jpg') no-repeat center center;
+            background-size: cover;
+            filter: blur(8px) brightness(0.4);
+            z-index: -2;
+        }
+
+        /* Capa oscura para mejorar legibilidad */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.85);
+            z-index: -1;
+        }
+
+        /* ===== EFECTO DE PARTÍCULAS ===== */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            top: 0;
+            left: 0;
+        }
+
+        /* ===== TIPOGRAFÍA PREMIUM ===== */
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 3.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        /* ===== HEADER CON EFECTO PARALLAX ===== */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0) 0%, rgba(10,10,10,0.8) 70%);
+            z-index: -1;
+        }
+
+        .logo {
+            font-size: 8rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--gold), var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 15px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            margin-bottom: 1rem;
+            position: relative;
+            animation: pulse 4s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { text-shadow: 0 0 30px rgba(255, 215, 0, 0.5); }
+            100% { text-shadow: 0 0 60px rgba(255, 215, 0, 0.8), 0 0 100px rgba(255, 215, 0, 0.6); }
+        }
+
+        .market-name {
+            font-size: 2.5rem;
+            margin-top: 1rem;
+            color: var(--text);
+            letter-spacing: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            text-transform: uppercase;
+        }
+
+        .hero-tagline {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            font-weight: 300;
+        }
+
+        /* ===== NAVEGACIÓN FLOTANTE ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            padding: 15px 50px;
+            background: rgba(10, 10, 10, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            position: relative;
+            padding: 8px 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--accent));
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .cart-btn {
+            position: relative;
+            color: var(--text);
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+
+        .cart-btn:hover {
+            color: var(--gold);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ===== SECCIONES CON EFECTO PARALLAX ===== */
+        .category {
+            padding: 100px 5%;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .category:nth-child(even) {
+            background: rgba(26, 26, 26, 0.3);
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        /* ===== TARJETAS DE PRODUCTO CON EFECTOS 3D ===== */
+        .product {
+            background: linear-gradient(145deg, rgba(28, 28, 28, 0.8), rgba(20, 20, 20, 0.8));
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .product::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: var(--transition);
+            z-index: 0;
+        }
+
+        .product:hover {
+            transform: translateY(-15px) rotateX(5deg) rotateY(-5deg);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.2);
+            border-color: rgba(255, 215, 0, 0.3);
+        }
+
+        .product:hover::before {
+            top: -20%;
+            left: -20%;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .product:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product h3 {
+            font-size: 1.5rem;
+            color: var(--text);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            color: var(--gold);
+            font-weight: bold;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-btn {
+            background: linear-gradient(90deg, var(--gold), var(--accent));
+            color: var(--dark);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .product-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: var(--transition);
+        }
+
+        .product-btn:hover::before {
+            left: 100%;
+        }
+
+        .product-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* ===== SECCIÓN HIGHLIGHT ===== */
+        .highlight {
+            padding: 150px 5%;
+            text-align: center;
+            position: relative;
+        }
+
+        .highlight-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .highlight h2 {
+            margin-bottom: 30px;
+        }
+
+        .highlight p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            color: var(--text-secondary);
+        }
+
+        .highlight-btn {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .highlight-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--gold);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .highlight-btn:hover::before {
+            width: 100%;
+        }
+
+        .highlight-btn:hover {
+            color: var(--dark);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: rgba(26, 26, 26, 0.8);
+            padding: 60px 5% 30px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+            text-align: left;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .footer-column p, .footer-column a {
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: var(--gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ===== EFECTOS DE SCROLL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: var(--transition);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .logo {
+                font-size: 5rem;
+            }
+            
+            .market-name {
+                font-size: 1.8rem;
+            }
+            
+            .hero-tagline {
+                font-size: 1.2rem;
+            }
+            
+            nav {
+                padding: 20px;
+            }
+            
+            .nav-links {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 4rem;
+                letter-spacing: 10px;
+            }
+            
+            h2 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .products {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== ANIMACIÓN PERSONALIZADA ===== */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas de fondo -->
+    <div id="particles-js"></div>
+
+    <!-- Navegación -->
+    <nav id="navbar">
+        <div class="logo-small">A W</div>
+        <div class="nav-links">
+            <a href="#maillots">Maillots</a>
+            <a href="#pantalons">Pantalons</a>
+            <a href="#tennis">Tennis</a>
+            <a href="#accessoires">Accessoires</a>
+            <a href="#about">À Propos</a>
+        </div>
+        <div class="nav-cta">
+            <a href="#" class="cart-btn">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count">3</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="logo">A W</div>
+        <div class="market-name">AZEMA WIKENSON</div>
+        <p class="hero-tagline">L'élégance réinventée à travers une collection exclusive où le style rencontre l'innovation.</p>
+    </section>
+
+    <!-- Maillots Section -->
+    <section id="maillots" class="category">
+        <h2 class="reveal">Maillots</h2>
+        <div class="products">
+            <div class="product reveal">
+                <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Maillot Classique" class="product-img">
+                <h3>Maillot Classique</h3>
+                <p class="product-price">34.99HT GDS</p>
+                <button class="product-btn">Ajouter au panier</button>
+            </div>
+            <div class="product reveal">
+                <img src="https://images.unsplash.com/photo-1529903384028-929ae5dccdf1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Maillot Street" class="product-img">
+                <h3>Maillot Street</h3>
+                <p class="product-price">42.50HT GDS</p>
+                <button class="product-btn">Ajouter au panier</button>
+            </div>
+            <div class="product reveal">
+                <img src="https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Maillot Premium" class="product-img">
+                <h3>Maillot Premium</h3>
+                <p class="product-price">59.99HT GDS</p>
+                <button class="product-btn">Ajouter au panier</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pantalons Section -->
+    <section id="pantalons" class="category">
+        <h2 class="reveal">Pantalons</h2>
+        <div class="products">
+            <div class="product reveal">
+                <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Pantalon Sport" class="product-img">
+                <h3>Pantalon Sport</h3>
+                <p class="product-price">55.00HT GDS</p>
+                <button class="product-btn">Ajouter au panier</button>
+            </div>
+            <div class="product reveal">
+                <img src="https://images.unsplash.com/photo-1582418702059-97ebafb35d09?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Pantalon Luxe" class="product-img">
+                <h3>Pantalon Luxe</h3>
+                <p class="product-price">68.99HT GDS</p>
+                <button class="product-btn">Ajouter au panier</button>
+            </div>
+            <div class="product reveal">
+                <img src="https://images.unsplash.com/photo-1582142306909-195724d3a58c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Pantalon Urban" class="product-img">
+                <h3>Pantalon Urban</h3>
+                <p class="product-price">72.50HT GDS</p>
+                <button class="product-btn">Ajouter au panier</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tennis Section -->
+    <section id="tennis" class="category">
+        <h2 class="reveal">Tennis</h2>
+        <div class="products">
+            <div class="product reveal">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Tennis Urban" class="product-img">
+                <h3>Tennis Urban</h3>
+                <p class="product-price">120.00HT GDS</p>
+                <button class="product-btn">Ajouter au panier</button>
+            </div>
+            <div class="product reveal">
+                <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Tennis Premium" class="product-img">
+                <h3>Tennis Premium</h3>
+                <p class="product-price">150.50HT GDS</p>
+                <button class="product-btn">Ajouter au panier</button>
+            </div>
+            <div class="product reveal">
+                <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Tennis Luxe" class="product-img">
+                <h3>Tennis Luxe</h3>
+                <p class="product-price">180.00HT GDS</p>
+                <button class="product-btn">Ajouter au panier</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accessoires Section -->
+    <section id="accessoires" class="category">
+        <h2 class="reveal">Accessoires</h2>
+        <div class="products">
+            <div class="product reveal">
+                <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Casquette Dripp" class="product-img">
+                <h3>Casquette Dripp</h3>
+                <p class="product-price">25.99HT GDS</p>
+                <button class="product-btn">Ajouter au panier</button>
+            </div>
+            <div class="product reveal">
+                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Sac Street" class="product-img">
+                <h3>Sac Street</h3>
+                <p class="product-price">45.00HT GDS</p>
+                <button class="product-btn">Ajouter au panier</button>
+            </div>
+            <div class="product reveal">
+                <img src="https://images.unsplash.com/photo-1572635148818-ef6fd45eb394?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Lunettes Mode" class="product-img">
+                <h3>Lunettes Mode</h3>
+                <p class="product-price">39.50HT GDS</p>
+                <button class="product-btn">Ajouter au panier</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlight Section -->
+    <section class="highlight">
+        <div class="highlight-content">
+            <h2 class="reveal">Collection Exclusive</h2>
+            <p class="reveal">Découvrez notre nouvelle collection printemps-été 2025, où l'élégance intemporelle rencontre l'innovation contemporaine. Chaque pièce est conçue avec un souci du détail exceptionnel pour vous offrir une expérience de mode unique.</p>
+            <button class="highlight-btn reveal">Découvrir la collection</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>AZEMA WIKENSON</h3>
+                <p>Redéfinir les limites de la mode avec style et innovation.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Liens Rapides</h3>
+                <a href="#maillots">Maillots</a>
+                <a href="#pantalons">Pantalons</a>
+                <a href="#tennis">Tennis</a>
+                <a href="#accessoires">Accessoires</a>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <p>Email: contact@azemawikenson.com</p>
+                <p>Téléphone: +509 1234 5678</p>
+                <p>Adresse: Port-au-Prince, Haïti</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 AZEMA WIKENSON - Tous droits réservés
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Configuration des particules
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#ffd700" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#ffd700",
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                }
+            },
+            retina_detect: true
+        });
+
+        // Animation au défilement
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            const reveals = document.querySelectorAll('.reveal');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        });
+
+        // Initialisation des animations
+        window.dispatchEvent(new Event('scroll'));
+    </script>
+</body>
+</html>
